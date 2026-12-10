@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+if [[ ${1:-} == --dropdown ]]; then
+  if swaymsg -t get_tree | jq -e 'any(.. | objects; .app_id? == "solanum-dropdown")' >/dev/null; then
+    exec swaymsg -q '[app_id="^solanum-dropdown$"] scratchpad show'
+  fi
+  exec kitty --class solanum-dropdown
+fi
 if [[ $# -eq 0 ]]; then
   exec kitty
 fi
