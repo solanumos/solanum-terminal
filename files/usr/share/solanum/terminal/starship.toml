@@ -11,6 +11,7 @@ style = "bold"
 truncation_length = 3
 truncate_to_repo = true
 read_only = " ro"
+read_only_style = "bold"
 
 [git_branch]
 format = "on [$branch]($style) "
