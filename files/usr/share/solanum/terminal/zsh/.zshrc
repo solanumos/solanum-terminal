@@ -45,6 +45,11 @@ if (( $+commands[fd] || $+commands[fdfind] )); then
 fi
 [[ $TERM == (xterm-kitty|tmux-256color) ]] && alias ssh='TERM=xterm-256color ssh'
 
+if (( $+commands[starship] )); then
+  export STARSHIP_CONFIG="$(/usr/lib/solanum/config terminal starship.toml)"
+  eval "$(starship init zsh)"
+fi
+
 [[ ! -r $HOME/.config/solanum/terminal/zshrc ]] || source "$HOME/.config/solanum/terminal/zshrc"
 
 for plugin in /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh; do

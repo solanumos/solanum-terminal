@@ -1,0 +1,52 @@
+add_newline = true
+command_timeout = 300
+format = "$directory$git_branch$git_status$python$nodejs$rust$golang$kubernetes$cmd_duration$status$line_break$character"
+
+[character]
+success_symbol = "[❯](bold)"
+error_symbol = "[❯](bold)"
+
+[directory]
+style = "bold"
+truncation_length = 3
+truncate_to_repo = true
+read_only = " ro"
+
+[git_branch]
+format = "on [$branch]($style) "
+style = "bold"
+
+[git_status]
+format = "([$all_status$ahead_behind]($style) )"
+style = "bold"
+
+[python]
+format = "[py $version]($style) "
+style = "dimmed"
+
+[nodejs]
+format = "[node $version]($style) "
+style = "dimmed"
+
+[rust]
+format = "[rs $version]($style) "
+style = "dimmed"
+
+[golang]
+format = "[go $version]($style) "
+style = "dimmed"
+
+[kubernetes]
+disabled = false
+format = "[k8s $context]($style) "
+style = "dimmed"
+
+[cmd_duration]
+min_time = 2000
+format = "[$duration]($style) "
+style = "dimmed"
+
+[status]
+disabled = false
+format = "[exit $status]($style) "
+style = "bold"
