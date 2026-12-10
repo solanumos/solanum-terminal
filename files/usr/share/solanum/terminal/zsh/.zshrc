@@ -23,4 +23,26 @@ bindkey '^[[3~' delete-char
 bindkey '^[[1;5C' forward-word
 bindkey '^[[1;5D' backward-word
 
+(( $+commands[mise] )) && eval "$(mise activate zsh)"
+if (( $+commands[pyenv] )); then
+  export PYENV_ROOT="$HOME/.pyenv"
+  eval "$(pyenv init - zsh)"
+fi
+
+if (( $+commands[eza] )); then
+  alias ls='eza --group-directories-first'
+  alias ll='eza -l --git --group-directories-first'
+  alias la='eza -la --git --group-directories-first'
+  alias tree='eza --tree'
+else
+  alias ls='ls --color=auto'
+fi
+(( $+commands[fdfind] && ! $+commands[fd] )) && alias fd=fdfind
+(( $+commands[batcat] && ! $+commands[bat] )) && alias bat=batcat
+(( $+commands[bat] || $+commands[batcat] )) && export BAT_THEME=ansi
+if (( $+commands[fd] || $+commands[fdfind] )); then
+  export FZF_DEFAULT_COMMAND="${commands[fd]:-$commands[fdfind]} --type f --hidden --exclude .git"
+fi
+[[ $TERM == (xterm-kitty|tmux-256color) ]] && alias ssh='TERM=xterm-256color ssh'
+
 [[ ! -r $HOME/.config/solanum/terminal/zshrc ]] || source "$HOME/.config/solanum/terminal/zshrc"
