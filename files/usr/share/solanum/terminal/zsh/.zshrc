@@ -44,6 +44,7 @@ if (( $+commands[fd] || $+commands[fdfind] )); then
   export FZF_DEFAULT_COMMAND="${commands[fd]:-$commands[fdfind]} --type f --hidden --exclude .git"
 fi
 [[ $TERM == (xterm-kitty|tmux-256color) ]] && alias ssh='TERM=xterm-256color ssh'
+(( $+commands[tmux] )) && alias tmux='tmux -f /usr/share/solanum/terminal/tmux.conf'
 
 if (( $+commands[starship] )); then
   export STARSHIP_CONFIG="$(/usr/lib/solanum/config terminal starship.toml)"
