@@ -1,0 +1,4 @@
+#!/bin/sh
+for file in "$HOME/.local/state/solanum/theme/terminal/kitty.conf" "$HOME/.config/solanum/terminal/kitty.conf"; do
+  [ ! -f "$file" ] || echo "include $file"
+done

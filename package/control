@@ -1,0 +1,11 @@
+Package: solanum-terminal
+Architecture: all
+Maintainer: Ahmadlolbit <ahmadyassin714@gmail.com>
+Depends: solanum-desktop, kitty, starship, zsh, zsh-autosuggestions, zsh-syntax-highlighting, tmux
+Section: x11
+Priority: optional
+Homepage: https://github.com/solanumos/solanum-terminal
+Description: kitty, starship and zsh for Solanum
+ kitty in the theme's code face and colours, opened with Super+Return or
+ dropped down from the top, zsh with history, completion and suggestions
+ from history, the starship prompt in words, and tmux on Ctrl+Space.
