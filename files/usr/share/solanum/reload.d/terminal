@@ -1,6 +1,6 @@
 #!/bin/sh
 for process in /proc/[0-9]*; do
-  [ -O "$process" ] && [ "$(cat "$process/comm" 2>/dev/null)" = kitty ] &&
+  [ -O "$process" ] && { read -r comm <"$process/comm"; } 2>/dev/null && [ "$comm" = kitty ] &&
     grep -Eq '^Sig(Blk|Cgt):.*[2367abef]..$' "$process/status" 2>/dev/null &&
     kill -USR1 "${process#/proc/}" 2>/dev/null
 done
