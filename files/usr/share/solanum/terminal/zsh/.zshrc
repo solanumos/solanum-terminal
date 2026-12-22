@@ -29,6 +29,7 @@ if (( $+commands[pyenv] )); then
   eval "$(pyenv init - zsh)"
 fi
 
+export LS_COLORS="${LS_COLORS:-di=1;94:ln=1;96:ex=1;92:su=1;91:sg=1;93:tw=1;94:ow=1;94:st=1;94}"
 if (( $+commands[eza] )); then
   alias ls='eza --group-directories-first'
   alias ll='eza -l --git --group-directories-first'
