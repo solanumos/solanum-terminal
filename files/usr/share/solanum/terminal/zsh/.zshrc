@@ -51,6 +51,16 @@ if (( $+commands[starship] )); then
   eval "$(starship init zsh)"
 fi
 
+_solanum_apart() {
+  (( ! $+_solanum_asked && ! $+SOLANUM_HELD )) || print
+  typeset -g _solanum_asked=yes
+}
+_solanum_wiped() {
+  [[ $1 != clear ]] || unset _solanum_asked
+}
+precmd_functions+=(_solanum_apart)
+preexec_functions+=(_solanum_wiped)
+
 [[ ! -r $HOME/.config/solanum/terminal/zshrc ]] || source "$HOME/.config/solanum/terminal/zshrc"
 
 for plugin in /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh; do

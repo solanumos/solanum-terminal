@@ -1,10 +1,10 @@
-add_newline = true
+add_newline = false
 command_timeout = 300
 format = "$directory$git_branch$git_status$python$nodejs$rust$golang$kubernetes$cmd_duration$status$line_break$character"
 
 [character]
-success_symbol = "[❯](bold)"
-error_symbol = "[❯](bold)"
+success_symbol = "[>](bold)"
+error_symbol = "[>](bold)"
 
 [directory]
 style = "bold"
