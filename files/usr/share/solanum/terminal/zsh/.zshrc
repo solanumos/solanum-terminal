@@ -51,6 +51,13 @@ if (( $+commands[starship] )); then
   eval "$(starship init zsh)"
 fi
 
+typeset -gA ZSH_HIGHLIGHT_STYLES
+ZSH_HIGHLIGHT_STYLES+=(arg0 fg=10,bold precommand fg=10,bold,underline unknown-token fg=1)
+_solanum_colours() {
+  local colours="$HOME/.local/state/solanum/theme/terminal/colours.zsh"
+  [[ -r $colours ]] || colours=/usr/share/solanum/theme/terminal/colours.zsh
+  [[ ! -r $colours ]] || source "$colours"
+}
 _solanum_apart() {
   (( ! $+_solanum_asked && ! $+SOLANUM_HELD )) || print
   typeset -g _solanum_asked=yes
@@ -58,7 +65,7 @@ _solanum_apart() {
 _solanum_wiped() {
   [[ $1 != clear ]] || unset _solanum_asked
 }
-precmd_functions+=(_solanum_apart)
+precmd_functions+=(_solanum_colours _solanum_apart)
 preexec_functions+=(_solanum_wiped)
 
 [[ ! -r $HOME/.config/solanum/terminal/zshrc ]] || source "$HOME/.config/solanum/terminal/zshrc"
