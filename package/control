@@ -1,7 +1,8 @@
 Package: solanum-terminal
 Architecture: all
 Maintainer: Ahmadlolbit <ahmadyassin714@gmail.com>
-Depends: solanum-desktop, kitty, starship, zsh, zsh-autosuggestions, zsh-syntax-highlighting, tmux
+Depends: kitty, solanum-desktop, starship, zsh, zsh-autosuggestions, zsh-syntax-highlighting, tmux
+Provides: foot
 Section: x11
 Priority: optional
 Homepage: https://github.com/solanumos/solanum-terminal
