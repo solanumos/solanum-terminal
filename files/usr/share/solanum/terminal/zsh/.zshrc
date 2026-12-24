@@ -29,6 +29,7 @@ if (( $+commands[pyenv] )); then
   eval "$(pyenv init - zsh)"
 fi
 
+export LS_COLORS="${LS_COLORS:-di=1;94:ln=1;96:ex=1;92:su=1;91:sg=1;93:tw=1;94:ow=1;94:st=1;94}"
 if (( $+commands[eza] )); then
   alias ls='eza --group-directories-first'
   alias ll='eza -l --git --group-directories-first'
@@ -50,6 +51,23 @@ if (( $+commands[starship] )); then
   export STARSHIP_CONFIG="$(/usr/lib/solanum/config terminal starship.toml)"
   eval "$(starship init zsh)"
 fi
+
+typeset -gA ZSH_HIGHLIGHT_STYLES
+ZSH_HIGHLIGHT_STYLES+=(arg0 fg=10,bold precommand fg=10,bold,underline unknown-token fg=1)
+_solanum_colours() {
+  local colours="$HOME/.local/state/solanum/theme/terminal/colours.zsh"
+  [[ -r $colours ]] || colours=/usr/share/solanum/theme/terminal/colours.zsh
+  [[ ! -r $colours ]] || source "$colours"
+}
+_solanum_apart() {
+  (( ! $+_solanum_asked && ! $+SOLANUM_HELD )) || print
+  typeset -g _solanum_asked=yes
+}
+_solanum_wiped() {
+  [[ $1 != clear ]] || unset _solanum_asked
+}
+precmd_functions+=(_solanum_colours _solanum_apart)
+preexec_functions+=(_solanum_wiped)
 
 [[ ! -r $HOME/.config/solanum/terminal/zshrc ]] || source "$HOME/.config/solanum/terminal/zshrc"
 

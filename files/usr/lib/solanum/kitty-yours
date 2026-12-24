@@ -1,4 +1,32 @@
 #!/bin/sh
-for file in "$HOME/.local/state/solanum/theme/terminal/kitty.conf" "$HOME/.config/solanum/terminal/kitty.conf"; do
-  [ ! -f "$file" ] || echo "include $file"
-done
+theme="$HOME/.local/state/solanum/theme/terminal/kitty.conf"
+if [ -f "$theme" ]; then
+  echo "include $theme"
+else
+  theme=/usr/share/solanum/theme/terminal/kitty.conf
+fi
+awk '
+function byte(pair) {
+  return (index("0123456789abcdef", substr(pair, 1, 1)) - 1) * 16 + index("0123456789abcdef", substr(pair, 2, 1)) - 1
+}
+
+function light(value) {
+  value /= 255
+  return value <= 0.04045 ? value / 12.92 : exp(log((value + 0.055) / 1.055) * 2.4)
+}
+
+$2 ~ /^#[0-9A-Fa-f]+$/ && length($2) == 7 {
+  digits = tolower(substr($2, 2))
+  shines[$1] = 0.2126 * light(byte(substr(digits, 1, 2))) + 0.7152 * light(byte(substr(digits, 3, 2))) + 0.0722 * light(byte(substr(digits, 5, 2)))
+}
+
+END {
+  ground = shines["background"]
+  span = shines["foreground"] - ground
+  share = span ? (shines["inactive_tab_foreground"] - ground) / span : 0
+  if (share > 0 && share <= 1)
+    printf "dim_opacity %.2f\n", share
+}
+' "$theme" 2>/dev/null
+yours="$HOME/.config/solanum/terminal/kitty.conf"
+[ ! -f "$yours" ] || echo "include $yours"

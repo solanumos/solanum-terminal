@@ -1,0 +1,2 @@
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg={{ fg-2 }}'
+ZSH_HIGHLIGHT_STYLES[comment]='fg={{ fg-2 }}'

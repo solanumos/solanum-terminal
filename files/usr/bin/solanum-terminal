@@ -10,4 +10,4 @@ fi
 if [[ $# -eq 0 ]]; then
   exec kitty
 fi
-exec kitty --class solanum.floating --hold "$@"
+exec kitty --class solanum.floating --override env=SOLANUM_HELD=yes --hold "$@"
