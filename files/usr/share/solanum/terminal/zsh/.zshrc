@@ -72,7 +72,8 @@ preexec_functions+=(_solanum_wiped)
 unset ZDOTDIR
 [[ ${_solanum_yours:-$HOME} == $HOME ]] || export ZDOTDIR=$_solanum_yours
 unset _solanum_zsh _solanum_yours
-zsh() { ZDOTDIR=/usr/share/solanum/terminal/zsh command zsh "$@" }
+alias zsh='env ZDOTDIR=/usr/share/solanum/terminal/zsh zsh'
+alias exec='exec '
 [[ ! -r ${ZDOTDIR:-$HOME}/.zshrc ]] || source "${ZDOTDIR:-$HOME}/.zshrc"
 [[ ! -r $HOME/.config/solanum/terminal/zshrc ]] || source "$HOME/.config/solanum/terminal/zshrc"
 
