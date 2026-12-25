@@ -71,14 +71,16 @@ _solanum_wiped() {
 precmd_functions+=(_solanum_colours _solanum_apart)
 preexec_functions+=(_solanum_wiped)
 
-unset ZDOTDIR
-[[ ${_solanum_yours:-$HOME} == $HOME ]] || export ZDOTDIR=$_solanum_yours
-unset _solanum_zsh _solanum_yours
 alias zsh='env ZDOTDIR=/usr/share/solanum/terminal/zsh zsh'
 alias exec='exec '
 _solanum_reading=(yes)
 {
-  [[ ! -r ${ZDOTDIR:-$HOME}/.zshrc ]] || source "${ZDOTDIR:-$HOME}/.zshrc"
+  if [[ ${ZDOTDIR-} == /usr/share/solanum/terminal/zsh ]]; then
+    unset ZDOTDIR
+    [[ ${_solanum_yours:-$HOME} == ($HOME|/usr/share/solanum/terminal/zsh) ]] || export ZDOTDIR=$_solanum_yours
+    unset _solanum_zsh _solanum_yours
+    [[ ! -r ${ZDOTDIR:-$HOME}/.zshrc ]] || source "${ZDOTDIR:-$HOME}/.zshrc"
+  fi
   [[ ! -r $HOME/.config/solanum/terminal/zshrc ]] || source "$HOME/.config/solanum/terminal/zshrc"
 } always {
   unset _solanum_reading
