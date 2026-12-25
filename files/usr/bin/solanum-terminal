@@ -2,9 +2,15 @@
 set -euo pipefail
 
 if [[ ${1:-} == --dropdown ]]; then
+  screen="$(swaymsg -t get_outputs | jq -r '.[] | select(.focused) | "\(.name) \(.rect.width)x\(.rect.height)"')" || screen=""
+  noted="${XDG_RUNTIME_DIR:-/run/user/$UID}/solanum/dropdown"
+  last=""
+  [[ ! -r $noted ]] || last="$(<"$noted")"
+  { mkdir -p "${noted%/*}" && printf '%s\n' "$screen" >"$noted"; } 2>/dev/null || true
   if swaymsg -t get_tree | jq -e 'any(.. | objects; .app_id? == "solanum-dropdown")' >/dev/null; then
     swaymsg -q '[app_id="^solanum-dropdown$"] scratchpad show'
-    swaymsg -q '[app_id="^solanum-dropdown$" workspace="__focused__"] resize set width 100 ppt height 45 ppt, move position 0 ppt 0 ppt' || true
+    [[ $screen == "$last" ]] ||
+      swaymsg -q '[app_id="^solanum-dropdown$" workspace="__focused__"] resize set width 100 ppt height 45 ppt, move position 0 ppt 0 ppt' || true
     exit 0
   fi
   exec kitty --class solanum-dropdown
