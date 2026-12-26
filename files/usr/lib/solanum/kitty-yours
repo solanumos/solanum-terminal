@@ -5,7 +5,11 @@ if [ -f "$theme" ]; then
 else
   theme=/usr/share/solanum/theme/terminal/kitty.conf
 fi
-awk '
+factor=1
+if grep -qs text-scaling-factor "${XDG_CONFIG_HOME:-$HOME/.config}/dconf/user"; then
+  factor="$(gsettings get org.gnome.desktop.interface text-scaling-factor 2>/dev/null)"
+fi
+LC_ALL=C awk -v factor="$factor" '
 function byte(pair) {
   return (index("0123456789abcdef", substr(pair, 1, 1)) - 1) * 16 + index("0123456789abcdef", substr(pair, 2, 1)) - 1
 }
@@ -13,6 +17,10 @@ function byte(pair) {
 function light(value) {
   value /= 255
   return value <= 0.04045 ? value / 12.92 : exp(log((value + 0.055) / 1.055) * 2.4)
+}
+
+$1 == "font_size" {
+  size = $2
 }
 
 $2 ~ /^#[0-9A-Fa-f]+$/ && length($2) == 7 {
@@ -26,6 +34,8 @@ END {
   share = span ? (shines["inactive_tab_foreground"] - ground) / span : 0
   if (share > 0 && share <= 1)
     printf "dim_opacity %.2f\n", share
+  if (size > 0 && factor > 0 && factor != 1)
+    printf "font_size %.2f\n", size * factor
 }
 ' "$theme" 2>/dev/null
 yours="$HOME/.config/solanum/terminal/kitty.conf"

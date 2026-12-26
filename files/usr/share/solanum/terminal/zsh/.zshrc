@@ -1,3 +1,5 @@
+(( ! $+_solanum_reading )) || return 0
+
 HISTFILE="$HOME/.zsh_history"
 HISTSIZE=50000
 SAVEHIST=50000
@@ -69,7 +71,20 @@ _solanum_wiped() {
 precmd_functions+=(_solanum_colours _solanum_apart)
 preexec_functions+=(_solanum_wiped)
 
-[[ ! -r $HOME/.config/solanum/terminal/zshrc ]] || source "$HOME/.config/solanum/terminal/zshrc"
+alias zsh='env ZDOTDIR=/usr/share/solanum/terminal/zsh zsh'
+alias exec='exec '
+_solanum_reading=(yes)
+{
+  if [[ ${ZDOTDIR-} == /usr/share/solanum/terminal/zsh ]]; then
+    unset ZDOTDIR
+    [[ ${_solanum_yours:-$HOME} == ($HOME|/usr/share/solanum/terminal/zsh) ]] || export ZDOTDIR=$_solanum_yours
+    unset _solanum_zsh _solanum_yours
+    [[ ! -r ${ZDOTDIR:-$HOME}/.zshrc ]] || source "${ZDOTDIR:-$HOME}/.zshrc"
+  fi
+  [[ ! -r $HOME/.config/solanum/terminal/zshrc ]] || source "$HOME/.config/solanum/terminal/zshrc"
+} always {
+  unset _solanum_reading
+}
 
 for plugin in /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh; do
   [[ ! -r $plugin ]] || source "$plugin"
